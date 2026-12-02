@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>DualsFWShield — Downloads Hub (APK &amp; Web Suite)</title>
   <meta name="description" content="Download the latest Android APK builds and launch Web PWAs across the DualsFWShield DFWApp ecosystem." />
-  <link rel="icon" type="image/svg+xml" href="https://ui.dualsfwshield.be/DFWS-Core/icons/dualsfwshield-hub.svg" />
+  <link rel="icon" type="image/svg+xml" href="../icon.svg" />
+  <link rel="apple-touch-icon" href="../icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
@@ -47,6 +48,7 @@
       font-family: 'Space Mono', monospace;
       cursor: auto;
       scroll-behavior: smooth;
+      overflow-x: clip;
     }
     a, button, select, input, summary {
       cursor: pointer;
@@ -137,6 +139,9 @@
         <button id="refresh-releases-btn" type="button" class="brutal-btn bg-concrete text-off-black font-bold text-xs px-3 py-2 border-2 border-black shadow-hard-xs hover:bg-acid-yellow">
           ↻ REFRESH RELEASES
         </button>
+        <a href="https://ui.dualsfwshield.be/store/" target="_blank" rel="noopener" class="brutal-btn bg-acid-yellow text-off-black font-bold text-xs px-3 py-2 border-2 border-black shadow-hard-xs">
+          DFWAPPS STORE ↗
+        </a>
         <a href="https://ui.dualsfwshield.be/" target="_blank" rel="noopener" class="brutal-btn bg-electric-blue text-white font-bold text-xs px-3 py-2 border-2 border-black shadow-hard-xs">
           DFWS-CORE UI ↗
         </a>
@@ -205,14 +210,39 @@
       </div>
     </section>
 
+    <!-- DFWApps Store Spotlight -->
+    <section id="store-spotlight" aria-label="DFWApps Store Android" class="bg-off-black text-concrete border-4 border-black shadow-hard p-4 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="flex items-center gap-4 min-w-0">
+        <img src="https://ui.dualsfwshield.be/DFWS-Core/icons/dfwstore.svg" alt="DFWApps Store" class="w-14 h-14 border-2 border-white/20 rounded-xl bg-zinc-900 shrink-0" />
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge-chip bg-terminal-green text-off-black">ANDROID APK STORE &amp; AUTO-UPDATER</span>
+            <span class="text-[11px] font-bold text-acid-yellow uppercase">be.dualsfwshield.dfwstore</span>
+          </div>
+          <h2 class="font-display text-xl sm:text-2xl uppercase tracking-tight">DFWApps Store</h2>
+          <p class="text-xs sm:text-sm text-zinc-300">
+            Installez, vérifiez les mises à jour, réparez les signatures et lancez toutes les apps Android de la suite directement depuis votre téléphone.
+          </p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0 w-full md:w-auto">
+        <a href="https://ui.dualsfwshield.be/store/" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-concrete text-off-black border-2 border-black px-4 py-2.5 text-xs font-bold shadow-hard-xs">
+          OUVRIR STORE WEB ↗
+        </a>
+        <a id="spotlight-store-apk" href="https://github.com/DualsFWShield/DFWS/releases/latest" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-terminal-green text-off-black border-2 border-black px-4 py-2.5 text-xs font-bold shadow-hard-xs">
+          TÉLÉCHARGER DFWAPPS STORE APK ⬇
+        </a>
+      </div>
+    </section>
+
     <!-- Controls Toolbar: Search + Filter Pills + Grid/Table Toggle -->
     <section aria-label="Filter and view controls" class="bg-white border-4 border-black shadow-hard-sm p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Category filters">
-        <button type="button" data-filter="all" class="filter-pill brutal-btn badge-chip bg-off-black text-acid-yellow py-2 px-3">ALL APPS</button>
-        <button type="button" data-filter="android" class="filter-pill brutal-btn badge-chip bg-concrete text-off-black py-2 px-3">ANDROID APK</button>
-        <button type="button" data-filter="flagships" class="filter-pill brutal-btn badge-chip bg-concrete text-off-black py-2 px-3">FLAGSHIPS</button>
-        <button type="button" data-filter="suite" class="filter-pill brutal-btn badge-chip bg-concrete text-off-black py-2 px-3">DFW SUITE</button>
-        <button type="button" data-filter="web-only" class="filter-pill brutal-btn badge-chip bg-concrete text-off-black py-2 px-3">WEB PWA ONLY</button>
+      <div class="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto pb-1 sm:pb-0" role="group" aria-label="Category filters">
+        <button type="button" data-filter="all" class="filter-pill brutal-btn badge-chip shrink-0 min-h-[40px] bg-off-black text-acid-yellow py-2 px-3">ALL APPS</button>
+        <button type="button" data-filter="android" class="filter-pill brutal-btn badge-chip shrink-0 min-h-[40px] bg-concrete text-off-black py-2 px-3">ANDROID APK</button>
+        <button type="button" data-filter="flagships" class="filter-pill brutal-btn badge-chip shrink-0 min-h-[40px] bg-concrete text-off-black py-2 px-3">FLAGSHIPS</button>
+        <button type="button" data-filter="suite" class="filter-pill brutal-btn badge-chip shrink-0 min-h-[40px] bg-concrete text-off-black py-2 px-3">DFW SUITE</button>
+        <button type="button" data-filter="web-only" class="filter-pill brutal-btn badge-chip shrink-0 min-h-[40px] bg-concrete text-off-black py-2 px-3">WEB PWA ONLY</button>
       </div>
 
       <div class="flex flex-wrap items-center gap-3">
@@ -328,6 +358,20 @@
       // Embedded fallback aligned with DFWS-Core/apps-registry.json
       const FALLBACK_REGISTRY = [
         {
+          id: 'dfwstore',
+          name: 'DFWApps Store',
+          tagline: 'Install, update & launch Android APKs and Web PWAs across the DFWApps suite',
+          category: 'system',
+          flagship: false,
+          url: 'https://ui.dualsfwshield.be/store/',
+          repo: 'DualsFWShield/DFWS',
+          iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwstore.svg',
+          accent: '#10B981',
+          platforms: ['web', 'android'],
+          packageId: 'be.dualsfwshield.dfwstore',
+          hasAndroidRelease: true
+        },
+        {
           id: 'beerdex',
           name: 'Beerdex',
           tagline: 'Zythology companion, barcode scanner, achievements & BAC tracker',
@@ -335,25 +379,11 @@
           flagship: true,
           url: 'https://beerdex.be',
           repo: 'DualsFWShield/rustdex',
-          iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/beerdex.svg',
+          iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/beerdex.png',
           accent: '#FFC000',
           platforms: ['web', 'android'],
-          packageId: 'be.beerdex.app',
+          packageId: 'be.beerdex.app.online',
           hasAndroidRelease: true
-        },
-        {
-          id: 'adexploit',
-          name: 'ADExploit',
-          tagline: 'Hourly auditorium schedule grid & mobile field checklist',
-          category: 'productivity',
-          flagship: true,
-          url: 'https://adexploit.dualsfwshield.be',
-          repo: 'DualsFWShield/DFWAde',
-          iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/adexploit.svg',
-          accent: '#38BDF8',
-          platforms: ['web'],
-          packageId: null,
-          hasAndroidRelease: false
         },
         {
           id: 'dfwmeteo',
@@ -361,7 +391,7 @@
           tagline: 'Twelve numerical weather models resolved into one forecast',
           category: 'utility',
           flagship: false,
-          url: 'https://dualsfwshield.github.io/DFWMeteo/',
+          url: 'https://dfwmeteo.dualsfwshield.be',
           repo: 'DualsFWShield/DFWMeteo',
           iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwmeteo.svg',
           accent: '#D71920',
@@ -380,7 +410,7 @@
           iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwatch.svg',
           accent: '#818CF8',
           platforms: ['web', 'android'],
-          packageId: 'be.dualsfwshield.dfwatch',
+          packageId: 'com.dualsfwshield.dfwatch',
           hasAndroidRelease: true
         },
         {
@@ -390,12 +420,12 @@
           tagline: 'Modernized study workspace, Bible reader & media tools',
           category: 'productivity',
           flagship: false,
-          url: 'https://dualsfwshield.github.io/DFWol/',
+          url: 'https://dfwol.dualsfwshield.be',
           repo: 'DualsFWShield/DFWol',
           iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwol.svg',
           accent: '#4A6DA7',
           platforms: ['web', 'android'],
-          packageId: 'be.dualsfwshield.dfwol',
+          packageId: 'org.dfwol.app',
           hasAndroidRelease: true
         },
         {
@@ -464,8 +494,8 @@
           tagline: 'Custom vector QR code studio, SVG branding & batch encoding engine',
           category: 'utility',
           flagship: false,
-          url: 'https://dualsfwshield.github.io/DFWCode/',
-          repo: 'DualsFWShield/DFWCode',
+          url: 'https://dfwcode.dualsfwshield.be',
+          repo: 'DualsFWShield/DFWCode-web',
           iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwcode.svg',
           accent: '#20C20E',
           platforms: ['web', 'android'],
@@ -684,7 +714,7 @@
 
       function normalizeRegistry(raw) {
         const list = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.apps) ? raw.apps : []);
-        return list.filter(item => item && item.id && item.id !== 'dualsfwshield-hub');
+        return list.filter(item => item && item.id && item.id !== 'dualsfwshield-hub' && item.id !== 'adexploit' && item.showInStore !== false);
       }
 
       async function loadRegistry() {
@@ -817,6 +847,13 @@
         el.statTotal.textContent = String(total);
         el.statApk.textContent = String(apkCount);
         el.statLive.textContent = String(liveCount || apkCount);
+
+        const spotlightApk = document.getElementById('spotlight-store-apk');
+        const storeRel = state.releases.dfwstore;
+        if (spotlightApk && storeRel && storeRel.status === 'live' && storeRel.apkUrl) {
+          spotlightApk.href = storeRel.apkUrl;
+          spotlightApk.textContent = `TÉLÉCHARGER STORE APK (${storeRel.tag || 'latest'}) ⬇`;
+        }
       }
 
       function getFilteredApps() {
@@ -924,8 +961,8 @@
               : 'bg-concrete text-off-black';
 
           const apkAction = app.hasAndroidRelease
-            ? '<a href="' + escapeHtml(rel.apkUrl || ('https://github.com/' + app.repo + '/releases/latest')) + '" target="_blank" rel="noopener" class="brutal-btn flex-1 text-center bg-acid-yellow text-off-black border-2 border-black px-3 py-2 text-xs font-bold shadow-hard-xs">' + (rel.status === 'live' ? 'GET APK ⬇' : 'RELEASES ⬇') + '</a>'
-            : '<span class="flex-1 text-center bg-zinc-100 text-zinc-500 border-2 border-dashed border-zinc-400 px-3 py-2 text-xs font-bold">WEB PWA ONLY</span>';
+            ? '<a href="' + escapeHtml(rel.apkUrl || ('https://github.com/' + app.repo + '/releases/latest')) + '" target="_blank" rel="noopener" class="brutal-btn flex-1 min-h-[44px] inline-flex items-center justify-center text-center bg-acid-yellow text-off-black border-2 border-black px-3 py-2 text-xs font-bold shadow-hard-xs">' + (rel.status === 'live' ? 'GET APK ⬇' : 'RELEASES ⬇') + '</a>'
+            : '<span class="flex-1 min-h-[44px] inline-flex items-center justify-center text-center bg-zinc-100 text-zinc-500 border-2 border-dashed border-zinc-400 px-3 py-2 text-xs font-bold">WEB PWA ONLY</span>';
 
           return [
             '<article data-app-id="' + escapeHtml(app.id) + '" class="app-card bg-white border-4 border-black shadow-hard flex flex-col justify-between p-5 ' + (isFocused ? 'is-highlighted' : '') + '">',
@@ -958,8 +995,8 @@
 
               '<div class="mt-5 flex flex-wrap items-center gap-2">',
                 apkAction,
-                '<a href="' + escapeHtml(app.url || '#') + '" target="_blank" rel="noopener" class="brutal-btn bg-electric-blue text-white border-2 border-black px-3 py-2 text-xs font-bold shadow-hard-xs">LAUNCH ↗</a>',
-                '<button type="button" data-notes-app="' + escapeHtml(app.id) + '" class="brutal-btn bg-concrete text-off-black border-2 border-black px-2.5 py-2 text-xs font-bold shadow-hard-xs" title="Release Notes">NOTES</button>',
+                '<a href="' + escapeHtml(app.url || '#') + '" target="_blank" rel="noopener" class="brutal-btn min-h-[44px] inline-flex items-center justify-center bg-electric-blue text-white border-2 border-black px-3 py-2 text-xs font-bold shadow-hard-xs">LAUNCH ↗</a>',
+                '<button type="button" data-notes-app="' + escapeHtml(app.id) + '" class="brutal-btn min-h-[44px] inline-flex items-center justify-center bg-concrete text-off-black border-2 border-black px-2.5 py-2 text-xs font-bold shadow-hard-xs" title="Release Notes">NOTES</button>',
               '</div>',
             '</article>'
           ].join('');

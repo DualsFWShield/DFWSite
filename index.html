@@ -2,8 +2,10 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>DUALS | SYSTEM ROOT</title>
+    <link rel="icon" type="image/svg+xml" href="./icon.svg">
+    <link rel="apple-touch-icon" href="./icon.svg">
     
     <!-- Polices Brutalistes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -159,6 +161,9 @@
         .cmy-base { color: transparent; position: relative; z-index: 10; } /* Invisible text for accessibility/layout */
         
         /* MOBILE ADAPTATIONS */
+        html, body {
+            overflow-x: clip;
+        }
         @media (pointer: coarse), (hover: none) {
             /* Hide custom cursor on touch devices */
             .cursor-dot, .cursor-outline { display: none !important; }
@@ -322,6 +327,7 @@
         <a href="#" id="nav-logo" class="text-xl md:text-2xl font-display pointer-events-auto hover-trigger">DualsFWShield</a>
         <div class="flex flex-wrap gap-3 md:gap-6 text-xs md:text-base pointer-events-auto font-bold items-center">
             <a href="#launcher" class="text-acid-yellow hover:text-white hover-trigger">[LAUNCHER]</a>
+            <a href="https://ui.dualsfwshield.be/store/" target="_blank" rel="noopener noreferrer" class="text-terminal-green hover:text-white hover-trigger">[STORE]</a>
             <a href="downloads/" class="text-neon-pink hover:text-white hover-trigger">[DOWNLOADS]</a>
             <a href="#videos" class="hidden sm:inline hover:text-acid-yellow hover-trigger">[MOTION]</a>
             <a href="#logos" class="hidden sm:inline hover:text-acid-yellow hover-trigger">[IDENTITY]</a>
@@ -412,6 +418,10 @@
                         </h2>
                     </div>
                     <div class="flex flex-wrap items-center gap-3">
+                        <a href="https://ui.dualsfwshield.be/store/" target="_blank" rel="noopener noreferrer" class="bg-terminal-green text-black border-4 border-black px-5 py-3 font-display text-sm md:text-base shadow-hard-sm hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all inline-flex items-center gap-2">
+                            <span>DFWAPPS_STORE</span>
+                            <span aria-hidden="true">⬇</span>
+                        </a>
                         <a href="downloads/" class="bg-acid-yellow text-black border-4 border-black px-5 py-3 font-display text-sm md:text-base shadow-hard-sm hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all inline-flex items-center gap-2">
                             <span>DOWNLOADS_HUB</span>
                             <span aria-hidden="true">⬇</span>
@@ -442,20 +452,36 @@
 
                     <!-- Filter + Search Toolbar -->
                     <div class="bg-white border-b-4 border-black p-3 md:p-4 flex flex-col lg:flex-row gap-3 justify-between items-stretch lg:items-center">
-                        <div id="launcher-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrer les applications par catégorie">
-                            <button type="button" role="tab" aria-selected="true" data-cat="all" class="launcher-tab bg-off-black text-white border-2 border-black px-3 py-1.5 font-mono text-xs font-bold">ALL</button>
-                            <button type="button" role="tab" aria-selected="false" data-cat="flagship" class="launcher-tab bg-white text-black border-2 border-black px-3 py-1.5 font-mono text-xs font-bold hover:bg-acid-yellow">★ FLAGSHIPS</button>
-                            <button type="button" role="tab" aria-selected="false" data-cat="productivity" class="launcher-tab bg-white text-black border-2 border-black px-3 py-1.5 font-mono text-xs font-bold hover:bg-acid-yellow">PRODUCTIVITY</button>
-                            <button type="button" role="tab" aria-selected="false" data-cat="utility" class="launcher-tab bg-white text-black border-2 border-black px-3 py-1.5 font-mono text-xs font-bold hover:bg-acid-yellow">UTILITIES</button>
-                            <button type="button" role="tab" aria-selected="false" data-cat="media" class="launcher-tab bg-white text-black border-2 border-black px-3 py-1.5 font-mono text-xs font-bold hover:bg-acid-yellow">MEDIA &amp; GAMES</button>
-                            <button type="button" role="tab" aria-selected="false" data-cat="creative" class="launcher-tab bg-white text-black border-2 border-black px-3 py-1.5 font-mono text-xs font-bold hover:bg-acid-yellow">CREATIVE</button>
+                        <div id="launcher-tabs" class="flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto pb-1 sm:pb-0" role="tablist" aria-label="Filtrer les applications par catégorie">
+                            <button type="button" role="tab" aria-selected="true" data-cat="all" class="launcher-tab shrink-0 min-h-[40px] bg-off-black text-white border-2 border-black px-3 py-1.5 font-mono text-xs font-bold">ALL</button>
+                            <button type="button" role="tab" aria-selected="false" data-cat="flagship" class="launcher-tab shrink-0 min-h-[40px] bg-white text-black border-2 border-black px-3 py-1.5 font-mono text-xs font-bold hover:bg-acid-yellow">★ FLAGSHIPS</button>
+                            <button type="button" role="tab" aria-selected="false" data-cat="productivity" class="launcher-tab shrink-0 min-h-[40px] bg-white text-black border-2 border-black px-3 py-1.5 font-mono text-xs font-bold hover:bg-acid-yellow">PRODUCTIVITY</button>
+                            <button type="button" role="tab" aria-selected="false" data-cat="utility" class="launcher-tab shrink-0 min-h-[40px] bg-white text-black border-2 border-black px-3 py-1.5 font-mono text-xs font-bold hover:bg-acid-yellow">UTILITIES</button>
+                            <button type="button" role="tab" aria-selected="false" data-cat="media" class="launcher-tab shrink-0 min-h-[40px] bg-white text-black border-2 border-black px-3 py-1.5 font-mono text-xs font-bold hover:bg-acid-yellow">MEDIA &amp; GAMES</button>
+                            <button type="button" role="tab" aria-selected="false" data-cat="creative" class="launcher-tab shrink-0 min-h-[40px] bg-white text-black border-2 border-black px-3 py-1.5 font-mono text-xs font-bold hover:bg-acid-yellow">CREATIVE</button>
                         </div>
-                        <div class="flex items-center gap-2 min-w-[240px]">
+                        <div class="flex items-center gap-2 min-w-0 sm:min-w-[240px]">
                             <label for="launcher-search" class="sr-only">Rechercher une application</label>
-                            <div class="flex items-center border-2 border-black bg-concrete px-3 py-1.5 w-full">
+                            <div class="flex items-center border-2 border-black bg-concrete px-3 py-2 w-full">
                                 <span class="font-mono text-xs font-bold mr-2" aria-hidden="true">/&gt;</span>
                                 <input id="launcher-search" type="search" placeholder="Filter apps... (Press '/')" class="bg-transparent font-mono text-xs md:text-sm w-full outline-none" autocomplete="off">
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Quick-Launch Sticky Action Bar (< 1024px) -->
+                    <div id="launcher-mobile-bar" class="lg:hidden bg-off-black text-white border-b-4 border-black px-3 py-2.5 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <img id="mob-insp-icon" src="https://ui.dualsfwshield.be/DFWS-Core/icons/beerdex.png" alt="" class="w-9 h-9 border border-white/30 bg-[#14171d] object-contain shrink-0 rounded-md">
+                            <div class="min-w-0">
+                                <div id="mob-insp-name" class="font-display text-xs uppercase truncate">Beerdex</div>
+                                <div id="mob-insp-cat" class="font-mono text-[10px] text-acid-yellow truncate">lifestyle</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <a id="mob-insp-launch" href="https://beerdex.be" target="_blank" rel="noopener noreferrer" class="bg-acid-yellow text-black border-2 border-black px-2.5 py-2 font-mono text-[11px] font-bold">LAUNCH ↗</a>
+                            <a id="mob-insp-apk" href="downloads/?app=beerdex" class="bg-neon-pink text-white border-2 border-black px-2.5 py-2 font-mono text-[11px] font-bold">APK ⬇</a>
+                            <a href="#launcher-inspector" class="bg-white text-black border-2 border-black px-2 py-2 font-mono text-[11px] font-bold" aria-label="Scroll to details">↓</a>
                         </div>
                     </div>
 
@@ -479,7 +505,7 @@
 
                                 <div class="flex items-center gap-4">
                                     <div class="w-16 h-16 md:w-20 md:h-20 border-4 border-black bg-off-black flex-shrink-0 overflow-hidden shadow-hard-sm">
-                                        <img id="insp-icon" src="https://ui.dualsfwshield.be/DFWS-Core/icons/beerdex.svg" alt="" class="w-full h-full object-contain">
+                                        <img id="insp-icon" src="https://ui.dualsfwshield.be/DFWS-Core/icons/beerdex.png" alt="" class="w-full h-full object-contain">
                                     </div>
                                     <div class="min-w-0">
                                         <h3 id="insp-name" class="font-display text-2xl md:text-3xl uppercase leading-tight truncate">Beerdex</h3>
@@ -515,15 +541,16 @@
 
                     <!-- Desktop Dock / Taskbar -->
                     <div class="bg-off-black text-white border-t-4 border-black px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
-                            <span class="text-terminal-green font-bold mr-1">PINNED:</span>
-                            <button type="button" data-pin="beerdex" class="launcher-pin border border-white/40 px-2.5 py-1 hover:bg-acid-yellow hover:text-black transition-colors font-bold">★ Beerdex</button>
-                            <button type="button" data-pin="adexploit" class="launcher-pin border border-white/40 px-2.5 py-1 hover:bg-acid-yellow hover:text-black transition-colors font-bold">★ ADExploit</button>
-                            <button type="button" data-pin="dfwcode" class="launcher-pin border border-white/40 px-2.5 py-1 hover:bg-acid-yellow hover:text-black transition-colors">DFWCode</button>
-                            <button type="button" data-pin="dfwshare" class="launcher-pin border border-white/40 px-2.5 py-1 hover:bg-acid-yellow hover:text-black transition-colors">DFWShare</button>
-                            <button type="button" data-pin="dfws-playground" class="launcher-pin border border-white/40 px-2.5 py-1 hover:bg-acid-yellow hover:text-black transition-colors">DFWS Playground</button>
+                        <div class="flex flex-nowrap sm:flex-wrap items-center gap-2 font-mono text-xs overflow-x-auto pb-1 sm:pb-0">
+                            <span class="text-terminal-green font-bold mr-1 shrink-0">PINNED:</span>
+                            <button type="button" data-pin="dfwstore" class="launcher-pin shrink-0 border border-white/40 px-2.5 py-1.5 hover:bg-acid-yellow hover:text-black transition-colors font-bold">★ DFWApps Store</button>
+                            <button type="button" data-pin="beerdex" class="launcher-pin shrink-0 border border-white/40 px-2.5 py-1.5 hover:bg-acid-yellow hover:text-black transition-colors font-bold">★ Beerdex</button>
+                            <button type="button" data-pin="adexploit" class="launcher-pin shrink-0 border border-white/40 px-2.5 py-1.5 hover:bg-acid-yellow hover:text-black transition-colors font-bold">★ ADExploit</button>
+                            <button type="button" data-pin="dfwcode" class="launcher-pin shrink-0 border border-white/40 px-2.5 py-1.5 hover:bg-acid-yellow hover:text-black transition-colors">DFWCode</button>
+                            <button type="button" data-pin="dfwshare" class="launcher-pin shrink-0 border border-white/40 px-2.5 py-1.5 hover:bg-acid-yellow hover:text-black transition-colors">DFWShare</button>
+                            <button type="button" data-pin="dfws-playground" class="launcher-pin shrink-0 border border-white/40 px-2.5 py-1.5 hover:bg-acid-yellow hover:text-black transition-colors">DFWS Playground</button>
                         </div>
-                        <span class="font-mono text-[11px] text-white/70">KEYBOARD: ARROWS / TAB / ENTER / '/' TO SEARCH</span>
+                        <span class="hidden md:inline font-mono text-[11px] text-white/70">KEYBOARD: ARROWS / TAB / ENTER / '/' TO SEARCH</span>
                     </div>
                 </div>
             </div>
@@ -648,6 +675,12 @@
                             </tr>
                         </thead>
                         <tbody class="text-sm md:text-base">
+                            <tr class="hover:bg-terminal-green hover:text-black transition-colors border-b border-white/10 group cursor-pointer hover-trigger" onclick="window.open('https://ui.dualsfwshield.be/store/', '_blank')">
+                                <td class="py-4 pl-4 font-bold">DFWAPPS_STORE</td>
+                                <td class="py-4 text-white/50 group-hover:text-black">ui.dualsfwshield.be/store</td>
+                                <td class="py-4 opacity-80">Android APK Store, auto-updater &amp; ecosystem launcher</td>
+                                <td class="py-4 text-right pr-4">[LIVE]</td>
+                            </tr>
                             <tr class="hover:bg-terminal-green hover:text-black transition-colors border-b border-white/10 group cursor-pointer hover-trigger" onclick="window.open('https://ui.dualsfwshield.be/', '_blank')">
                                 <td class="py-4 pl-4 font-bold">DFWS-CORE</td>
                                 <td class="py-4 text-white/50 group-hover:text-black">ui.dualsfwshield.be</td>
@@ -1022,11 +1055,14 @@
 
                 switch(cmd) {
                     case 'help':
-                        alert("AVAILABLE COMMANDS:\n> apps - Jump to Desktop App Launcher\n> downloads - Open APK & Web Downloads Hub\n> ls - Refresh system modules\n> clear - Flash console modules\n> whoami - Current user info\n> sudo - Try admin access\n> matrix - Enter the matrix");
+                        alert("AVAILABLE COMMANDS:\n> apps - Jump to Desktop App Launcher\n> store - Open DFWApps Store (APK & Web)\n> downloads - Open APK & Web Downloads Hub\n> ls - Refresh system modules\n> clear - Flash console modules\n> whoami - Current user info\n> sudo - Try admin access\n> matrix - Enter the matrix");
                         break;
                     case 'apps':
                     case 'launcher':
                         document.getElementById('launcher')?.scrollIntoView({ behavior: 'smooth' });
+                        break;
+                    case 'store':
+                        window.open('https://ui.dualsfwshield.be/store/', '_blank', 'noopener,noreferrer');
                         break;
                     case 'downloads':
                     case 'apk':
@@ -1861,16 +1897,17 @@
         (() => {
             const REGISTRY_URL = 'https://ui.dualsfwshield.be/DFWS-Core/apps-registry.json';
             const FALLBACK_APPS = [
-                { id: 'beerdex', name: 'Beerdex', tagline: 'Zythology companion, barcode scanner, achievements & BAC tracker', url: 'https://beerdex.be', repo: 'DualsFWShield/rustdex', category: 'lifestyle', flagship: true, iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/beerdex.svg', accent: '#FFC000', defaultStyle: 'liquid-glass', integration: 'independent', platforms: ['web', 'android'], hasAndroidRelease: true },
-                { id: 'adexploit', name: 'ADExploit', tagline: 'Hourly auditorium schedule grid & mobile field checklist', url: 'https://adexploit.dualsfwshield.be', repo: 'DualsFWShield/DFWAde', category: 'productivity', flagship: true, iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/adexploit.svg', accent: '#38BDF8', defaultStyle: 'standard', integration: 'independent', platforms: ['web'], hasAndroidRelease: false },
+                { id: 'dfwstore', name: 'DFWApps Store', tagline: 'Install, update & launch Android APKs and Web PWAs across the DFWApps suite', url: 'https://ui.dualsfwshield.be/store/', repo: 'DualsFWShield/DFWS', category: 'system', flagship: true, iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwstore.svg', accent: '#10B981', defaultStyle: 'liquid-glass', integration: 'dfws-core', platforms: ['web', 'android'], hasAndroidRelease: true },
+                { id: 'beerdex', name: 'Beerdex', tagline: 'Zythology companion, barcode scanner, achievements & BAC tracker', url: 'https://beerdex.be', repo: 'DualsFWShield/rustdex', category: 'lifestyle', flagship: true, iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/beerdex.png', accent: '#FFC000', defaultStyle: 'liquid-glass', integration: 'independent', platforms: ['web', 'android'], hasAndroidRelease: true },
+                { id: 'adexploit', name: 'ADExploit', tagline: 'Hourly auditorium schedule grid & mobile field checklist', url: 'https://adexploit.dualsfwshield.be', repo: 'DualsFWShield/ADExploit', category: 'productivity', flagship: true, iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/adexploit.svg', accent: '#38BDF8', defaultStyle: 'standard', integration: 'independent', platforms: ['web'], hasAndroidRelease: false },
                 { id: 'dfwatch', name: 'DFWatch', tagline: 'Unified streaming tracker, watchlist & episode telemetry', url: 'https://dfwatch.dualsfwshield.be', repo: 'DualsFWShield/DFWatch', category: 'media', flagship: false, iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwatch.svg', accent: '#818CF8', defaultStyle: 'liquid-glass', integration: 'dfws-core', platforms: ['web', 'android'], hasAndroidRelease: true },
-                { id: 'dfwol', name: 'DFWol', tagline: 'Modernized study workspace, Bible reader & media tools', url: 'https://dualsfwshield.github.io/DFWol/', repo: 'DualsFWShield/DFWol', category: 'productivity', flagship: false, iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwol.svg', accent: '#4A6DA7', defaultStyle: 'liquid-glass', integration: 'dfws-core', platforms: ['web', 'android'], hasAndroidRelease: true },
-                { id: 'dfwmeteo', name: 'DFWMeteo', tagline: 'Twelve numerical weather models resolved into one forecast', url: 'https://dualsfwshield.github.io/DFWMeteo/', repo: 'DualsFWShield/DFWMeteo', category: 'utility', flagship: false, iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwmeteo.svg', accent: '#D71920', defaultStyle: 'nothing', integration: 'independent', platforms: ['web'], hasAndroidRelease: false },
+                { id: 'dfwol', name: 'DFWol', tagline: 'Modernized study workspace, Bible reader & media tools', url: 'https://dfwol.dualsfwshield.be', repo: 'DualsFWShield/DFWol', category: 'productivity', flagship: false, iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwol.svg', accent: '#4A6DA7', defaultStyle: 'liquid-glass', integration: 'dfws-core', platforms: ['web', 'android'], hasAndroidRelease: true },
+                { id: 'dfwmeteo', name: 'DFWMeteo', tagline: 'Twelve numerical weather models resolved into one forecast', url: 'https://dfwmeteo.dualsfwshield.be', repo: 'DualsFWShield/DFWMeteo', category: 'utility', flagship: false, iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwmeteo.svg', accent: '#D71920', defaultStyle: 'nothing', integration: 'independent', platforms: ['web'], hasAndroidRelease: false },
                 { id: 'dfwshare', name: 'DFWShare', legacyName: 'AetherShare', tagline: 'Serverless E2EE Omnishare over P2P, NFC & optical QR stream', url: 'https://share.dualsfwshield.be', repo: 'DualsFWShield/share', category: 'utility', flagship: false, iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwshare.svg', accent: '#00E5FF', defaultStyle: 'liquid-glass', integration: 'dfws-core', platforms: ['web', 'android'], hasAndroidRelease: true },
                 { id: 'dfwmaps', name: 'DFWMaps', legacyName: 'MonMaps', tagline: '3D cockpit navigation, multi-route planner & speed telemetry', url: 'https://dfwmaps.dualsfwshield.be', repo: 'DualsFWShield/DFWMaps', category: 'navigation', flagship: false, iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwmaps.svg', accent: '#3B82F6', defaultStyle: 'liquid-glass', integration: 'dfws-core', platforms: ['web', 'android'], hasAndroidRelease: true },
                 { id: 'dfwvoid', name: 'DFWVoid', legacyName: 'VOID', tagline: '100% client-side retro, glitch & aesthetic multimedia studio', url: 'https://filetransformer.dualsfwshield.be', repo: 'DualsFWShield/File-manipulator', category: 'creative', flagship: false, iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwvoid.svg', accent: '#FF2A85', defaultStyle: 'neon', integration: 'dfws-core', platforms: ['web', 'android'], hasAndroidRelease: true },
                 { id: 'dfwupdown', name: 'DFWUpDown', legacyName: 'UpDown', tagline: 'Card game scorekeeper, bids, trump tracking & PDF export', url: 'https://updown.dualsfwshield.be', repo: 'DualsFWShield/UpDown', category: 'gaming', flagship: false, iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwupdown.svg', accent: '#6366F1', defaultStyle: 'standard', integration: 'dfws-core', platforms: ['web', 'android'], hasAndroidRelease: true },
-                { id: 'dfwcode', name: 'DFWCode', tagline: 'Custom vector QR code studio, SVG branding & batch encoding engine', url: 'https://dualsfwshield.github.io/DFWCode/', repo: 'DualsFWShield/DFWCode', category: 'utility', flagship: false, iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwcode.svg', accent: '#20C20E', defaultStyle: 'standard', integration: 'dfws-core', platforms: ['web', 'android'], hasAndroidRelease: true },
+                { id: 'dfwcode', name: 'DFWCode', tagline: 'Custom vector QR code studio, SVG branding & batch encoding engine', url: 'https://dfwcode.dualsfwshield.be', repo: 'DualsFWShield/DFWCode-web', category: 'utility', flagship: false, iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwcode.svg', accent: '#20C20E', defaultStyle: 'standard', integration: 'dfws-core', platforms: ['web', 'android'], hasAndroidRelease: true },
                 { id: 'dfwblur', name: 'DFWBlur', legacyName: 'Obscurify Pro', tagline: 'Client-side Web Worker image obfuscation & cryptographic redaction', url: 'https://dualsfwshield.github.io/Image-obfuscator/', repo: 'DualsFWShield/Image-obfuscator', category: 'creative', flagship: false, iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwblur.svg', accent: '#F59E0B', defaultStyle: 'liquid-glass', integration: 'dfws-core', platforms: ['web', 'android'], hasAndroidRelease: true },
                 { id: 'dfwchess', name: 'DFWChess', legacyName: 'DFWS Chess', tagline: 'Stockfish WASM chess suite, post-game review & tactical trainer', url: 'https://dualsfwshield.github.io/DFWS-Chess/', repo: 'DualsFWShield/DFWS-Chess', category: 'gaming', flagship: false, iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwchess.svg', accent: '#10B981', defaultStyle: 'standard', integration: 'dfws-core', platforms: ['web', 'android'], hasAndroidRelease: true },
                 { id: 'dfwspotify', name: 'DFWSpotify', tagline: 'Local-first Spotify streaming history analytics & Wrapped telemetry', url: 'https://spotify.dualsfwshield.be', repo: 'DualsFWShield/Spotify-wrapped-and-listen-history', category: 'media', flagship: false, iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwspotify.svg', accent: '#1DB954', defaultStyle: 'liquid-glass', integration: 'dfws-core', platforms: ['web', 'android'], hasAndroidRelease: true },
@@ -1962,6 +1999,22 @@
                     }
                 }
                 if (repoEl) repoEl.href = app.repo ? `https://github.com/${app.repo}` : 'https://github.com/DualsFWShield';
+
+                // Sync Mobile Quick-Launch Sticky Action Bar
+                const mobIcon = document.getElementById('mob-insp-icon');
+                const mobName = document.getElementById('mob-insp-name');
+                const mobCat = document.getElementById('mob-insp-cat');
+                const mobLaunch = document.getElementById('mob-insp-launch');
+                const mobApk = document.getElementById('mob-insp-apk');
+                if (mobIcon && iconEl) mobIcon.src = iconEl.src;
+                if (mobName) mobName.textContent = app.name;
+                if (mobCat) mobCat.textContent = app.category || 'app';
+                if (mobLaunch) mobLaunch.href = app.url;
+                if (mobApk) {
+                    mobApk.href = `downloads/?app=${encodeURIComponent(app.id)}`;
+                    mobApk.textContent = app.hasAndroidRelease ? 'APK ⬇' : 'WEB';
+                    mobApk.classList.toggle('opacity-40', !app.hasAndroidRelease);
+                }
 
                 document.querySelectorAll('.launcher-tile').forEach((btn) => {
                     const isSel = btn.dataset.appId === selectedId;
