@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DualsFWShield — Downloads Hub (APK &amp; Web Suite)</title>
+  <meta name="description" content="Download the latest Android APK builds and launch Web PWAs across the DualsFWShield DFWApp ecosystem." />
+  <link rel="icon" type="image/svg+xml" href="https://ui.dualsfwshield.be/DFWS-Core/icons/dualsfwshield-hub.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            concrete: '#f0f0f0',
+            'acid-yellow': '#ccff00',
+            'electric-blue': '#0022ff',
+            'neon-pink': '#ff0099',
+            'off-black': '#050505',
+            'terminal-green': '#20C20E',
+          },
+          fontFamily: {
+            display: ['"Archivo Black"', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace'],
+          },
+          boxShadow: {
+            hard: '8px 8px 0px 0px #000000',
+            'hard-sm': '4px 4px 0px 0px #000000',
+            'hard-xs': '3px 3px 0px 0px #000000',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #f0f0f0;
+      color: #050505;
+      font-family: 'Space Mono', monospace;
+      cursor: auto;
+      scroll-behavior: smooth;
+    }
+    a, button, select, input, summary {
+      cursor: pointer;
+    }
+    input[type="text"], input[type="search"] {
+      cursor: text;
+    }
+    :focus-visible {
+      outline: 3px solid #ff0099 !important;
+      outline-offset: 2px;
+    }
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .brutal-btn {
+      transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.12s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.12s ease;
+    }
+    .brutal-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 0 #000;
+    }
+    .brutal-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 0 #000;
+    }
+    .app-card {
+      transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .app-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 11px 11px 0 0 #000;
+    }
+    .app-card.is-highlighted,
+    tr.is-highlighted {
+      outline: 4px solid #ff0099;
+      background-color: #fffde7;
+    }
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 2px solid #000;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .sort-header {
+      user-select: none;
+    }
+    .sort-header:hover {
+      background-color: #ccff00;
+      color: #050505;
+    }
+    dialog::backdrop {
+      background: rgba(5, 5, 5, 0.78);
+      backdrop-filter: blur(4px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .brutal-btn, .app-card {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="grid-bg min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-off-black text-concrete border-b-4 border-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../" class="brutal-btn inline-flex items-center gap-2 bg-acid-yellow text-off-black font-bold text-xs sm:text-sm px-3 py-2 border-2 border-black shadow-hard-xs">
+          <span>←</span>
+          <span>DESKTOP LAUNCHER</span>
+        </a>
+        <div class="hidden sm:flex items-center gap-2 pl-2 border-l-2 border-zinc-700">
+          <img src="https://ui.dualsfwshield.be/DFWS-Core/icons/dualsfwshield-hub.svg" onerror="window.__dfwsIconErr && window.__dfwsIconErr(this,'DF','#ccff00')" alt="" class="w-6 h-6" />
+          <span class="font-display tracking-wider text-sm sm:text-base">DFWS // DOWNLOADS HUB</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="cache-status" class="hidden md:inline-block text-[11px] text-zinc-400 mr-2">LIVE GITHUB RELEASES</span>
+        <button id="refresh-releases-btn" type="button" class="brutal-btn bg-concrete text-off-black font-bold text-xs px-3 py-2 border-2 border-black shadow-hard-xs hover:bg-acid-yellow">
+          ↻ REFRESH RELEASES
+        </button>
+        <a href="https://ui.dualsfwshield.be/" target="_blank" rel="noopener" class="brutal-btn bg-electric-blue text-white font-bold text-xs px-3 py-2 border-2 border-black shadow-hard-xs">
+          DFWS-CORE UI ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+
+    <!-- Hero + Smart OS Banner -->
+    <section class="bg-white border-4 border-black shadow-hard p-5 sm:p-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="space-y-3 max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge-chip bg-acid-yellow text-off-black">ARTCRAFT-INSPIRED DISTRIBUTION</span>
+            <span class="badge-chip bg-off-black text-terminal-green">ZERO TELEMETRY • SIGNED CI BUILDS</span>
+          </div>
+          <h1 class="font-display text-3xl sm:text-5xl tracking-tight leading-none uppercase">
+            DFWAPPS RELEASES &amp; ANDROID APKS
+          </h1>
+          <p class="text-sm sm:text-base text-zinc-700 leading-relaxed">
+            Direct binary downloads from automated GitHub Actions Capacitor builds, plus instant zero-install Web PWA launches hosted on <code class="bg-zinc-200 px-1.5 py-0.5 font-bold">*.dualsfwshield.be</code>.
+          </p>
+        </div>
+
+        <!-- Live Stats Summary -->
+        <div class="grid grid-cols-3 gap-3 shrink-0">
+          <div class="bg-concrete border-2 border-black p-3 text-center">
+            <div id="stat-total" class="font-display text-2xl">--</div>
+            <div class="text-[10px] font-bold uppercase text-zinc-600">SUITE APPS</div>
+          </div>
+          <div class="bg-acid-yellow border-2 border-black p-3 text-center">
+            <div id="stat-apk" class="font-display text-2xl">--</div>
+            <div class="text-[10px] font-bold uppercase text-off-black">ANDROID APK</div>
+          </div>
+          <div class="bg-off-black text-terminal-green border-2 border-black p-3 text-center">
+            <div id="stat-live" class="font-display text-2xl">--</div>
+            <div class="text-[10px] font-bold uppercase text-zinc-300">RELEASES LIVE</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Smart OS Detection Bar -->
+      <div id="os-banner" class="mt-6 p-3.5 border-2 border-black bg-concrete flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3 text-xs sm:text-sm">
+          <span id="os-badge" class="badge-chip bg-electric-blue text-white shrink-0">DETECTING OS...</span>
+          <span id="os-advice" class="font-bold">Checking platform compatibility for Android APK sideloading and PWA support...</span>
+        </div>
+        <button id="toggle-guide-btn" type="button" class="text-xs font-bold underline decoration-2 underline-offset-4 hover:text-neon-pink shrink-0 text-left sm:text-right">
+          HOW TO INSTALL ANDROID APK ↓
+        </button>
+      </div>
+
+      <!-- Collapsible Android APK Install Guide -->
+      <div id="apk-guide" class="hidden mt-4 p-4 border-2 border-black bg-off-black text-concrete text-xs sm:text-sm space-y-2">
+        <div class="flex items-center justify-between border-b border-zinc-700 pb-2">
+          <span class="font-display text-acid-yellow uppercase">ANDROID SIDELOAD GUIDE (CAPACITOR BUILDS)</span>
+          <button id="close-guide-btn" type="button" class="text-zinc-400 hover:text-white font-bold">[CLOSE ×]</button>
+        </div>
+        <ol class="list-decimal list-inside space-y-1 text-zinc-200">
+          <li>Tap <strong>GET APK ⬇</strong> on any Android-enabled card below to download the signed GitHub Actions <code class="text-acid-yellow">.apk</code> build.</li>
+          <li>Open the downloaded file from Android's Downloads notification or Files app.</li>
+          <li>If prompted, enable <strong>Install unknown apps</strong> for your browser or file manager in Android Settings.</li>
+          <li>On Desktop or iOS, click <strong>LAUNCH WEB ↗</strong> and optionally use <em>Install / Add to Home Screen</em> for offline PWA mode.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Controls Toolbar: Search + Filter Pills + Grid/Table Toggle -->
+    <section aria-label="Filter and view controls" class="bg-white border-4 border-black shadow-hard-sm p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Category filters">
+        <button type="button" data-filter="all" class="filter-pill brutal-btn badge-chip bg-off-black text-acid-yellow py-2 px-3">ALL APPS</button>
+        <button type="button" data-filter="android" class="filter-pill brutal-btn badge-chip bg-concrete text-off-black py-2 px-3">ANDROID APK</button>
+        <button type="button" data-filter="flagships" class="filter-pill brutal-btn badge-chip bg-concrete text-off-black py-2 px-3">FLAGSHIPS</button>
+        <button type="button" data-filter="suite" class="filter-pill brutal-btn badge-chip bg-concrete text-off-black py-2 px-3">DFW SUITE</button>
+        <button type="button" data-filter="web-only" class="filter-pill brutal-btn badge-chip bg-concrete text-off-black py-2 px-3">WEB PWA ONLY</button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <label class="sr-only" for="search-input">Search applications</label>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Filter by app, package, tag..."
+          class="w-full sm:w-64 px-3 py-2 border-2 border-black bg-concrete text-sm font-mono focus:bg-white"
+        />
+
+        <!-- Dual View Switcher -->
+        <div class="inline-flex border-2 border-black bg-concrete" role="group" aria-label="Layout view mode">
+          <button id="view-grid-btn" type="button" aria-pressed="true" class="px-3 py-2 text-xs font-bold bg-acid-yellow text-off-black border-r-2 border-black">
+            ⊞ GRID
+          </button>
+          <button id="view-table-btn" type="button" aria-pressed="false" class="px-3 py-2 text-xs font-bold bg-concrete text-off-black hover:bg-zinc-200">
+            ☰ TABLE
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlight Notice (when linked via ?app=<id>) -->
+    <div id="focus-banner" class="hidden bg-acid-yellow border-4 border-black shadow-hard-sm p-3 flex items-center justify-between gap-3">
+      <div class="text-xs sm:text-sm font-bold">
+        FOCUSED APPLICATION: <span id="focus-app-name" class="underline uppercase"></span>
+      </div>
+      <button id="clear-focus-btn" type="button" class="badge-chip bg-off-black text-white">SHOW ALL ×</button>
+    </div>
+
+    <!-- GRID VIEW -->
+    <section id="grid-view" aria-label="Applications Grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></section>
+
+    <!-- TABLE VIEW -->
+    <section id="table-view" aria-label="Applications Release Table" class="hidden bg-white border-4 border-black shadow-hard overflow-x-auto">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead>
+          <tr class="bg-off-black text-concrete border-b-4 border-black">
+            <th class="p-3 sort-header" data-sort="name" tabindex="0">APP ↕</th>
+            <th class="p-3 sort-header" data-sort="category" tabindex="0">CATEGORY ↕</th>
+            <th class="p-3 sort-header" data-sort="version" tabindex="0">LATEST RELEASE ↕</th>
+            <th class="p-3 sort-header" data-sort="size" tabindex="0">APK SIZE ↕</th>
+            <th class="p-3 sort-header" data-sort="date" tabindex="0">UPDATED ↕</th>
+            <th class="p-3 text-right">ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody id="table-body" class="divide-y-2 divide-black"></tbody>
+      </table>
+    </section>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden bg-white border-4 border-black shadow-hard p-10 text-center space-y-3">
+      <div class="font-display text-2xl uppercase">NO MATCHING APPLICATIONS</div>
+      <p class="text-sm text-zinc-600">Try clearing your search query or switching back to ALL APPS.</p>
+      <button id="reset-filters-btn" type="button" class="brutal-btn bg-acid-yellow border-2 border-black px-4 py-2 font-bold text-xs shadow-hard-xs">
+        RESET FILTERS
+      </button>
+    </div>
+  </main>
+
+  <footer class="bg-off-black text-zinc-400 border-t-4 border-black mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <span class="text-concrete font-bold">DUALSFWSHIELD</span> // 100% Static, Local-First &amp; Open Architecture.
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="../" class="hover:text-acid-yellow">Portal</a>
+        <a href="../privacy.html" class="hover:text-acid-yellow">Privacy</a>
+        <a href="https://ui.dualsfwshield.be/DFWS-Core/playground.html" target="_blank" rel="noopener" class="hover:text-acid-yellow">DFWS-Core Playground</a>
+        <a href="https://github.com/DualsFWShield" target="_blank" rel="noopener" class="hover:text-acid-yellow">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Release Notes Modal -->
+  <dialog id="release-modal" class="w-[min(94vw,680px)] p-0 border-4 border-black shadow-hard bg-white text-off-black">
+    <div class="bg-off-black text-concrete px-5 py-4 flex items-center justify-between border-b-4 border-black">
+      <div class="flex items-center gap-3">
+        <img id="modal-icon" src="" alt="" class="w-8 h-8 border border-zinc-700 bg-zinc-900 p-1 rounded" />
+        <div>
+          <h2 id="modal-title" class="font-display text-lg uppercase leading-tight">RELEASE NOTES</h2>
+          <div id="modal-subtitle" class="text-[11px] text-acid-yellow"></div>
+        </div>
+      </div>
+      <button id="modal-close-btn" type="button" aria-label="Close modal" class="badge-chip bg-neon-pink text-white">✕ CLOSE</button>
+    </div>
+    <div class="p-5 space-y-4 max-h-[70vh] overflow-y-auto">
+      <div id="modal-meta" class="flex flex-wrap gap-2 text-xs"></div>
+      <pre id="modal-notes" class="whitespace-pre-wrap font-mono text-xs bg-concrete border-2 border-black p-4 leading-relaxed max-h-72 overflow-y-auto"></pre>
+      <div class="flex flex-wrap items-center justify-end gap-3 pt-2 border-t-2 border-black">
+        <a id="modal-repo-link" href="#" target="_blank" rel="noopener" class="brutal-btn bg-concrete border-2 border-black px-3 py-2 text-xs font-bold shadow-hard-xs">
+          GITHUB RELEASES ↗
+        </a>
+        <a id="modal-web-link" href="#" target="_blank" rel="noopener" class="brutal-btn bg-electric-blue text-white border-2 border-black px-3 py-2 text-xs font-bold shadow-hard-xs">
+          LAUNCH WEB ↗
+        </a>
+        <a id="modal-apk-link" href="#" target="_blank" rel="noopener" class="brutal-btn bg-acid-yellow text-off-black border-2 border-black px-4 py-2 text-xs font-bold shadow-hard-xs">
+          DOWNLOAD APK ⬇
+        </a>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const REGISTRY_URL = 'https://ui.dualsfwshield.be/DFWS-Core/apps-registry.json';
+      const CACHE_KEY = 'dfws_downloads_cache_v1';
+      const CACHE_TTL_MS = 15 * 60 * 1000;
+
+      // Embedded fallback aligned with DFWS-Core/apps-registry.json
+      const FALLBACK_REGISTRY = [
+        {
+          id: 'beerdex',
+          name: 'Beerdex',
+          tagline: 'Zythology companion, barcode scanner, achievements & BAC tracker',
+          category: 'lifestyle',
+          flagship: true,
+          url: 'https://beerdex.be',
+          repo: 'DualsFWShield/rustdex',
+          iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/beerdex.svg',
+          accent: '#FFC000',
+          platforms: ['web', 'android'],
+          packageId: 'be.beerdex.app',
+          hasAndroidRelease: true
+        },
+        {
+          id: 'adexploit',
+          name: 'ADExploit',
+          tagline: 'Hourly auditorium schedule grid & mobile field checklist',
+          category: 'productivity',
+          flagship: true,
+          url: 'https://adexploit.dualsfwshield.be',
+          repo: 'DualsFWShield/DFWAde',
+          iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/adexploit.svg',
+          accent: '#38BDF8',
+          platforms: ['web'],
+          packageId: null,
+          hasAndroidRelease: false
+        },
+        {
+          id: 'dfwmeteo',
+          name: 'DFWMeteo',
+          tagline: 'Twelve numerical weather models resolved into one forecast',
+          category: 'utility',
+          flagship: false,
+          url: 'https://dualsfwshield.github.io/DFWMeteo/',
+          repo: 'DualsFWShield/DFWMeteo',
+          iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwmeteo.svg',
+          accent: '#D71920',
+          platforms: ['web'],
+          packageId: null,
+          hasAndroidRelease: false
+        },
+        {
+          id: 'dfwatch',
+          name: 'DFWatch',
+          tagline: 'Unified streaming tracker, watchlist & episode telemetry',
+          category: 'media',
+          flagship: false,
+          url: 'https://dfwatch.dualsfwshield.be',
+          repo: 'DualsFWShield/DFWatch',
+          iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwatch.svg',
+          accent: '#818CF8',
+          platforms: ['web', 'android'],
+          packageId: 'be.dualsfwshield.dfwatch',
+          hasAndroidRelease: true
+        },
+        {
+          id: 'dfwol',
+          name: 'DFWol',
+          legacyName: 'DFWol Studio',
+          tagline: 'Modernized study workspace, Bible reader & media tools',
+          category: 'productivity',
+          flagship: false,
+          url: 'https://dualsfwshield.github.io/DFWol/',
+          repo: 'DualsFWShield/DFWol',
+          iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwol.svg',
+          accent: '#4A6DA7',
+          platforms: ['web', 'android'],
+          packageId: 'be.dualsfwshield.dfwol',
+          hasAndroidRelease: true
+        },
+        {
+          id: 'dfwshare',
+          name: 'DFWShare',
+          legacyName: 'AetherShare',
+          tagline: 'Serverless E2EE Omnishare over P2P, NFC & optical QR stream',
+          category: 'utility',
+          flagship: false,
+          url: 'https://share.dualsfwshield.be',
+          repo: 'DualsFWShield/share',
+          iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwshare.svg',
+          accent: '#00E5FF',
+          platforms: ['web', 'android'],
+          packageId: 'be.dualsfwshield.dfwshare',
+          hasAndroidRelease: true
+        },
+        {
+          id: 'dfwmaps',
+          name: 'DFWMaps',
+          legacyName: 'MonMaps',
+          tagline: '3D cockpit navigation, multi-route planner & speed telemetry',
+          category: 'navigation',
+          flagship: false,
+          url: 'https://dfwmaps.dualsfwshield.be',
+          repo: 'DualsFWShield/DFWMaps',
+          iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwmaps.svg',
+          accent: '#3B82F6',
+          platforms: ['web', 'android'],
+          packageId: 'be.dualsfwshield.dfwmaps',
+          hasAndroidRelease: true
+        },
+        {
+          id: 'dfwvoid',
+          name: 'DFWVoid',
+          legacyName: 'VOID',
+          tagline: '100% client-side retro, glitch & aesthetic multimedia studio',
+          category: 'creative',
+          flagship: false,
+          url: 'https://filetransformer.dualsfwshield.be',
+          repo: 'DualsFWShield/File-manipulator',
+          iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwvoid.svg',
+          accent: '#FF2A85',
+          platforms: ['web', 'android'],
+          packageId: 'be.dualsfwshield.dfwvoid',
+          hasAndroidRelease: true
+        },
+        {
+          id: 'dfwupdown',
+          name: 'DFWUpDown',
+          legacyName: 'UpDown',
+          tagline: 'Card game scorekeeper, bids, trump tracking & PDF export',
+          category: 'gaming',
+          flagship: false,
+          url: 'https://updown.dualsfwshield.be',
+          repo: 'DualsFWShield/UpDown',
+          iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwupdown.svg',
+          accent: '#6366F1',
+          platforms: ['web', 'android'],
+          packageId: 'be.dualsfwshield.dfwupdown',
+          hasAndroidRelease: true
+        },
+        {
+          id: 'dfwcode',
+          name: 'DFWCode',
+          tagline: 'Custom vector QR code studio, SVG branding & batch encoding engine',
+          category: 'utility',
+          flagship: false,
+          url: 'https://dualsfwshield.github.io/DFWCode/',
+          repo: 'DualsFWShield/DFWCode',
+          iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwcode.svg',
+          accent: '#20C20E',
+          platforms: ['web', 'android'],
+          packageId: 'be.dualsfwshield.dfwcode',
+          hasAndroidRelease: true
+        },
+        {
+          id: 'dfwblur',
+          name: 'DFWBlur',
+          legacyName: 'Obscurify Pro',
+          tagline: 'Client-side Web Worker image obfuscation & cryptographic redaction',
+          category: 'creative',
+          flagship: false,
+          url: 'https://dualsfwshield.github.io/Image-obfuscator/',
+          repo: 'DualsFWShield/Image-obfuscator',
+          iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwblur.svg',
+          accent: '#F59E0B',
+          platforms: ['web', 'android'],
+          packageId: 'be.dualsfwshield.dfwblur',
+          hasAndroidRelease: true
+        },
+        {
+          id: 'dfwchess',
+          name: 'DFWChess',
+          legacyName: 'DFWS Chess',
+          tagline: 'Stockfish WASM chess suite, post-game review & tactical trainer',
+          category: 'gaming',
+          flagship: false,
+          url: 'https://dualsfwshield.github.io/DFWS-Chess/',
+          repo: 'DualsFWShield/DFWS-Chess',
+          iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwchess.svg',
+          accent: '#10B981',
+          platforms: ['web', 'android'],
+          packageId: 'be.dualsfwshield.dfwchess',
+          hasAndroidRelease: true
+        },
+        {
+          id: 'dfwspotify',
+          name: 'DFWSpotify',
+          legacyName: 'Spotify History Analysis',
+          tagline: 'Local-first Spotify streaming history analytics & Wrapped telemetry',
+          category: 'media',
+          flagship: false,
+          url: 'https://dualsfwshield.github.io/Spotify-wrapped-and-listen-history/',
+          repo: 'DualsFWShield/Spotify-wrapped-and-listen-history',
+          iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwspotify.svg',
+          accent: '#1DB954',
+          platforms: ['web', 'android'],
+          packageId: 'be.dualsfwshield.dfwspotify',
+          hasAndroidRelease: true
+        },
+        {
+          id: 'dfwprofiler',
+          name: 'DFWProfiler',
+          legacyName: 'The Profiler',
+          tagline: 'Forensic OSINT behavioral & digital profiling workbench',
+          category: 'utility',
+          flagship: false,
+          url: 'https://dualsfwshield.github.io/The-Profiler/',
+          repo: 'DualsFWShield/The-Profiler',
+          iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwprofiler.svg',
+          accent: '#EF4444',
+          platforms: ['web', 'android'],
+          packageId: 'be.dualsfwshield.dfwprofiler',
+          hasAndroidRelease: true
+        },
+        {
+          id: 'dfwpersona',
+          name: 'DFWPersona',
+          legacyName: 'DFWPersonnality',
+          tagline: 'Interactive cognitive personality psychometric test suite',
+          category: 'lifestyle',
+          flagship: false,
+          url: 'https://personnality.dualsfwshield.be',
+          repo: 'DualsFWShield/DFWPersonnality',
+          iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwpersona.svg',
+          accent: '#EC4899',
+          platforms: ['web', 'android'],
+          packageId: 'be.dualsfwshield.dfwpersona',
+          hasAndroidRelease: true
+        },
+        {
+          id: 'dfwdrive',
+          name: 'DFWDrive',
+          tagline: 'Personal cloud workspace & local-first file explorer',
+          category: 'utility',
+          flagship: false,
+          url: 'https://dualsfwshield.github.io/DFWDrive/',
+          repo: 'DualsFWShield/DFWDrive',
+          iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfwdrive.svg',
+          accent: '#A3E635',
+          platforms: ['web'],
+          packageId: null,
+          hasAndroidRelease: false
+        },
+        {
+          id: 'dfws-playground',
+          name: 'DFWS Playground',
+          tagline: 'Interactive DFWS-Core token, Liquid Glass refraction & sliding pill sandbox',
+          category: 'system',
+          flagship: false,
+          url: 'https://ui.dualsfwshield.be/DFWS-Core/playground.html',
+          repo: 'DualsFWShield/DFWS',
+          iconUrl: 'https://ui.dualsfwshield.be/DFWS-Core/icons/dfws-playground.svg',
+          accent: '#FFC000',
+          platforms: ['web'],
+          packageId: null,
+          hasAndroidRelease: false
+        }
+      ];
+
+      const state = {
+        apps: [],
+        releases: {},
+        filter: 'all',
+        search: '',
+        view: 'grid',
+        sortKey: 'name',
+        sortDir: 'asc',
+        focusAppId: new URLSearchParams(window.location.search).get('app') || ''
+      };
+
+      const el = {
+        grid: document.getElementById('grid-view'),
+        tableWrap: document.getElementById('table-view'),
+        tableBody: document.getElementById('table-body'),
+        empty: document.getElementById('empty-state'),
+        search: document.getElementById('search-input'),
+        viewGridBtn: document.getElementById('view-grid-btn'),
+        viewTableBtn: document.getElementById('view-table-btn'),
+        refreshBtn: document.getElementById('refresh-releases-btn'),
+        cacheStatus: document.getElementById('cache-status'),
+        statTotal: document.getElementById('stat-total'),
+        statApk: document.getElementById('stat-apk'),
+        statLive: document.getElementById('stat-live'),
+        osBadge: document.getElementById('os-badge'),
+        osAdvice: document.getElementById('os-advice'),
+        toggleGuideBtn: document.getElementById('toggle-guide-btn'),
+        closeGuideBtn: document.getElementById('close-guide-btn'),
+        apkGuide: document.getElementById('apk-guide'),
+        focusBanner: document.getElementById('focus-banner'),
+        focusAppName: document.getElementById('focus-app-name'),
+        clearFocusBtn: document.getElementById('clear-focus-btn'),
+        resetFiltersBtn: document.getElementById('reset-filters-btn'),
+        modal: document.getElementById('release-modal'),
+        modalIcon: document.getElementById('modal-icon'),
+        modalTitle: document.getElementById('modal-title'),
+        modalSubtitle: document.getElementById('modal-subtitle'),
+        modalMeta: document.getElementById('modal-meta'),
+        modalNotes: document.getElementById('modal-notes'),
+        modalRepoLink: document.getElementById('modal-repo-link'),
+        modalWebLink: document.getElementById('modal-web-link'),
+        modalApkLink: document.getElementById('modal-apk-link'),
+        modalCloseBtn: document.getElementById('modal-close-btn')
+      };
+
+      function detectOS() {
+        const ua = navigator.userAgent || '';
+        const isAndroid = /Android/i.test(ua);
+        const isIOS = /iPhone|iPad|iPod/i.test(ua);
+        const isWindows = /Windows/i.test(ua);
+        const isMac = /Macintosh|Mac OS/i.test(ua);
+
+        if (isAndroid) {
+          el.osBadge.textContent = 'ANDROID DETECTED';
+          el.osBadge.className = 'badge-chip bg-terminal-green text-off-black shrink-0';
+          el.osAdvice.textContent = 'Ready for native Capacitor APK installation. Tap any GET APK button below.';
+        } else if (isIOS) {
+          el.osBadge.textContent = 'IOS / IPADOS';
+          el.osBadge.className = 'badge-chip bg-electric-blue text-white shrink-0';
+          el.osAdvice.textContent = 'APKs target Android devices. Use LAUNCH WEB ↗ + Share → Add to Home Screen on iOS.';
+        } else {
+          const osLabel = isWindows ? 'WINDOWS DESKTOP' : isMac ? 'MACOS DESKTOP' : 'DESKTOP BROWSER';
+          el.osBadge.textContent = osLabel;
+          el.osBadge.className = 'badge-chip bg-acid-yellow text-off-black shrink-0';
+          el.osAdvice.textContent = 'Use LAUNCH WEB ↗ immediately or transfer signed Android .apk builds to your phone.';
+        }
+      }
+
+      function buildMonogramUri(name, accent) {
+        const label = String(name || 'DF').replace(/[^a-zA-Z0-9]/g, '').slice(0, 2).toUpperCase() || 'DF';
+        const color = /^#[0-9a-fA-F]{3,8}$/.test(accent || '') ? accent : '#ccff00';
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+          + '<rect width="64" height="64" rx="12" fill="#050505"/>'
+          + '<rect x="4" y="4" width="56" height="56" rx="10" fill="none" stroke="' + color + '" stroke-width="4"/>'
+          + '<text x="32" y="41" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="24" fill="' + color + '">' + label + '</text>'
+          + '</svg>';
+        return 'data:image/svg+xml,' + encodeURIComponent(svg);
+      }
+
+      window.__dfwsIconErr = function (img, name, accent) {
+        img.onerror = null;
+        img.src = buildMonogramUri(name, accent);
+      };
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatSizeMB(bytes) {
+        if (!bytes || typeof bytes !== 'number') return null;
+        return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+      }
+
+      function formatDate(iso) {
+        if (!iso) return 'CI Pending';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return 'CI Pending';
+        return d.toISOString().slice(0, 10);
+      }
+
+      function normalizeRegistry(raw) {
+        const list = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.apps) ? raw.apps : []);
+        return list.filter(item => item && item.id && item.id !== 'dualsfwshield-hub');
+      }
+
+      async function loadRegistry() {
+        try {
+          const res = await fetch(REGISTRY_URL, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const normalized = normalizeRegistry(data);
+          if (normalized.length > 0) return normalized;
+        } catch (err) {
+          console.warn('Using embedded app registry fallback:', err.message);
+        }
+        return FALLBACK_REGISTRY;
+      }
+
+      function readCache() {
+        try {
+          const raw = localStorage.getItem(CACHE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed || !parsed.timestamp || (Date.now() - parsed.timestamp > CACHE_TTL_MS)) {
+            return null;
+          }
+          return parsed.releases || null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function writeCache(releases) {
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({
+            timestamp: Date.now(),
+            releases: releases
+          }));
+        } catch (_) { /* ignore storage quota errors */ }
+      }
+
+      async function fetchAppRelease(app) {
+        if (!app.repo || !app.hasAndroidRelease) {
+          return { status: 'web-only', tag: 'PWA', apkUrl: '', apkName: '', sizeBytes: 0, publishedAt: '', body: '', htmlUrl: app.repo ? ('https://github.com/' + app.repo) : '' };
+        }
+        const fallbackUrl = 'https://github.com/' + app.repo + '/releases/latest';
+        try {
+          const res = await fetch('https://api.github.com/repos/' + app.repo + '/releases/latest', {
+            headers: { Accept: 'application/vnd.github+json' }
+          });
+          if (!res.ok) {
+            return {
+              status: res.status === 404 ? 'pending' : 'fallback',
+              tag: res.status === 404 ? 'CI Building' : 'Releases Page',
+              apkUrl: fallbackUrl,
+              apkName: '',
+              sizeBytes: 0,
+              publishedAt: '',
+              body: res.status === 404
+                ? 'Automated Capacitor Android workflow is configured. The first GitHub Release APK will appear here once CI completes.'
+                : 'GitHub API rate limit reached or unavailable. Click Download / Releases Page to grab the latest APK directly from GitHub.',
+              htmlUrl: fallbackUrl
+            };
+          }
+          const data = await res.json();
+          const assets = Array.isArray(data.assets) ? data.assets : [];
+          const apkAsset = assets.find(a => a.name && a.name.toLowerCase().endsWith('.apk')) || null;
+          return {
+            status: apkAsset ? 'live' : 'release-no-apk',
+            tag: data.tag_name || data.name || 'Latest',
+            apkUrl: apkAsset ? apkAsset.browser_download_url : (data.html_url || fallbackUrl),
+            apkName: apkAsset ? apkAsset.name : '',
+            sizeBytes: apkAsset ? apkAsset.size : 0,
+            publishedAt: data.published_at || '',
+            body: data.body || 'Automated Capacitor Android APK build.',
+            htmlUrl: data.html_url || fallbackUrl
+          };
+        } catch (_) {
+          return {
+            status: 'fallback',
+            tag: 'GitHub Releases',
+            apkUrl: fallbackUrl,
+            apkName: '',
+            sizeBytes: 0,
+            publishedAt: '',
+            body: 'Could not reach GitHub API from browser. Use the direct GitHub Releases link.',
+            htmlUrl: fallbackUrl
+          };
+        }
+      }
+
+      async function hydrateReleases(forceRefresh) {
+        if (!forceRefresh) {
+          const cached = readCache();
+          if (cached) {
+            state.releases = cached;
+            el.cacheStatus.textContent = 'CACHED RELEASES (15M TTL)';
+            updateStats();
+            render();
+            return;
+          }
+        }
+
+        el.refreshBtn.disabled = true;
+        el.refreshBtn.textContent = '↻ SYNCING...';
+        el.cacheStatus.textContent = 'FETCHING GITHUB API...';
+
+        const androidApps = state.apps.filter(a => a.hasAndroidRelease && a.repo);
+        const results = await Promise.all(
+          state.apps.map(async app => [app.id, await fetchAppRelease(app)])
+        );
+
+        const nextReleases = {};
+        for (const [id, info] of results) {
+          nextReleases[id] = info;
+        }
+        state.releases = nextReleases;
+        if (androidApps.length > 0) {
+          writeCache(nextReleases);
+        }
+
+        el.refreshBtn.disabled = false;
+        el.refreshBtn.textContent = '↻ REFRESH RELEASES';
+        el.cacheStatus.textContent = 'SYNCED ' + new Date().toLocaleTimeString();
+        updateStats();
+        render();
+      }
+
+      function updateStats() {
+        const total = state.apps.length;
+        const apkCount = state.apps.filter(a => a.hasAndroidRelease).length;
+        const liveCount = state.apps.filter(a => state.releases[a.id] && state.releases[a.id].status === 'live').length;
+        el.statTotal.textContent = String(total);
+        el.statApk.textContent = String(apkCount);
+        el.statLive.textContent = String(liveCount || apkCount);
+      }
+
+      function getFilteredApps() {
+        const q = state.search.trim().toLowerCase();
+        const list = state.apps.filter(app => {
+          if (state.filter === 'android' && !app.hasAndroidRelease) return false;
+          if (state.filter === 'flagships' && !app.flagship) return false;
+          if (state.filter === 'suite' && app.flagship) return false;
+          if (state.filter === 'web-only' && app.hasAndroidRelease) return false;
+
+          if (!q) return true;
+          const haystack = [
+            app.name,
+            app.legacyName,
+            app.tagline,
+            app.category,
+            app.packageId,
+            app.id
+          ].join(' ').toLowerCase();
+          return haystack.includes(q);
+        });
+
+        const dir = state.sortDir === 'asc' ? 1 : -1;
+        list.sort((a, b) => {
+          // Keep focused app pinned first when no custom sort overrides
+          if (state.focusAppId) {
+            if (a.id === state.focusAppId && b.id !== state.focusAppId) return -1;
+            if (b.id === state.focusAppId && a.id !== state.focusAppId) return 1;
+          }
+          const ra = state.releases[a.id] || {};
+          const rb = state.releases[b.id] || {};
+          let va = '';
+          let vb = '';
+          if (state.sortKey === 'name') {
+            va = (a.name || '').toLowerCase();
+            vb = (b.name || '').toLowerCase();
+          } else if (state.sortKey === 'category') {
+            va = (a.category || '').toLowerCase();
+            vb = (b.category || '').toLowerCase();
+          } else if (state.sortKey === 'version') {
+            va = (ra.tag || '').toLowerCase();
+            vb = (rb.tag || '').toLowerCase();
+          } else if (state.sortKey === 'size') {
+            return ((ra.sizeBytes || 0) - (rb.sizeBytes || 0)) * dir;
+          } else if (state.sortKey === 'date') {
+            va = ra.publishedAt || '';
+            vb = rb.publishedAt || '';
+          }
+          return va.localeCompare(vb) * dir;
+        });
+
+        return list;
+      }
+
+      function openReleaseModal(appId) {
+        const app = state.apps.find(a => a.id === appId);
+        if (!app) return;
+        const rel = state.releases[app.id] || {};
+        el.modalIcon.onerror = () => window.__dfwsIconErr(el.modalIcon, app.name, app.accent);
+        el.modalIcon.src = app.iconUrl || '';
+        el.modalTitle.textContent = app.name;
+        el.modalSubtitle.textContent = (rel.tag || 'PWA') + (app.packageId ? ' • ' + app.packageId : '');
+
+        const badges = [];
+        badges.push('<span class="badge-chip bg-concrete">' + escapeHtml(app.category || 'app') + '</span>');
+        if (app.flagship) {
+          badges.push('<span class="badge-chip bg-acid-yellow">FLAGSHIP</span>');
+        }
+        if (rel.sizeBytes) {
+          badges.push('<span class="badge-chip bg-off-black text-terminal-green">' + escapeHtml(formatSizeMB(rel.sizeBytes)) + '</span>');
+        }
+        if (rel.publishedAt) {
+          badges.push('<span class="badge-chip bg-white">UPDATED ' + escapeHtml(formatDate(rel.publishedAt)) + '</span>');
+        }
+        el.modalMeta.innerHTML = badges.join('');
+
+        el.modalNotes.textContent = rel.body || app.tagline || 'Automated build for the DualsFWShield suite.';
+        el.modalWebLink.href = app.url || '#';
+        el.modalRepoLink.href = rel.htmlUrl || (app.repo ? 'https://github.com/' + app.repo + '/releases' : '#');
+        el.modalRepoLink.classList.toggle('hidden', !app.repo);
+
+        if (app.hasAndroidRelease && rel.apkUrl) {
+          el.modalApkLink.classList.remove('hidden');
+          el.modalApkLink.href = rel.apkUrl;
+          el.modalApkLink.textContent = rel.apkName ? 'DOWNLOAD ' + rel.apkName : 'GET APK ON GITHUB ⬇';
+        } else {
+          el.modalApkLink.classList.add('hidden');
+        }
+
+        if (typeof el.modal.showModal === 'function') {
+          el.modal.showModal();
+        }
+      }
+
+      function renderGrid(apps) {
+        el.grid.innerHTML = apps.map(app => {
+          const rel = state.releases[app.id] || {};
+          const isFocused = state.focusAppId === app.id;
+          const sizeLabel = formatSizeMB(rel.sizeBytes);
+          const versionLabel = rel.tag || (app.hasAndroidRelease ? 'Checking...' : 'Web PWA');
+          const statusClass = rel.status === 'live'
+            ? 'bg-terminal-green text-off-black'
+            : app.hasAndroidRelease
+              ? 'bg-acid-yellow text-off-black'
+              : 'bg-concrete text-off-black';
+
+          const apkAction = app.hasAndroidRelease
+            ? '<a href="' + escapeHtml(rel.apkUrl || ('https://github.com/' + app.repo + '/releases/latest')) + '" target="_blank" rel="noopener" class="brutal-btn flex-1 text-center bg-acid-yellow text-off-black border-2 border-black px-3 py-2 text-xs font-bold shadow-hard-xs">' + (rel.status === 'live' ? 'GET APK ⬇' : 'RELEASES ⬇') + '</a>'
+            : '<span class="flex-1 text-center bg-zinc-100 text-zinc-500 border-2 border-dashed border-zinc-400 px-3 py-2 text-xs font-bold">WEB PWA ONLY</span>';
+
+          return [
+            '<article data-app-id="' + escapeHtml(app.id) + '" class="app-card bg-white border-4 border-black shadow-hard flex flex-col justify-between p-5 ' + (isFocused ? 'is-highlighted' : '') + '">',
+              '<div>',
+                '<div class="flex items-start justify-between gap-3">',
+                  '<div class="flex items-center gap-3 min-w-0">',
+                    '<div class="w-14 h-14 shrink-0 border-2 border-black bg-off-black p-1.5 flex items-center justify-center">',
+                      '<img src="' + escapeHtml(app.iconUrl || '') + '" data-fallback-name="' + escapeHtml(app.name) + '" data-fallback-accent="' + escapeHtml(app.accent || '#ccff00') + '" onerror="window.__dfwsIconErr(this,this.dataset.fallbackName,this.dataset.fallbackAccent)" alt="' + escapeHtml(app.name) + ' icon" class="w-full h-full object-contain" loading="lazy" />',
+                    '</div>',
+                    '<div class="min-w-0">',
+                      '<div class="flex flex-wrap items-center gap-1.5">',
+                        '<h2 class="font-display text-xl leading-tight truncate">' + escapeHtml(app.name) + '</h2>',
+                        app.flagship ? '<span class="badge-chip bg-neon-pink text-white text-[9px]">FLAGSHIP</span>' : '',
+                      '</div>',
+                      app.legacyName && app.legacyName !== app.name
+                        ? '<div class="text-[11px] text-zinc-500 truncate">ex-' + escapeHtml(app.legacyName) + '</div>'
+                        : '<div class="text-[11px] text-zinc-500 truncate">' + escapeHtml(app.category || 'app').toUpperCase() + '</div>',
+                    '</div>',
+                  '</div>',
+                  '<span class="badge-chip ' + statusClass + ' shrink-0">' + escapeHtml(versionLabel) + '</span>',
+                '</div>',
+
+                '<p class="mt-4 text-xs sm:text-sm text-zinc-700 leading-relaxed min-h-[3em]">' + escapeHtml(app.tagline || '') + '</p>',
+
+                '<div class="mt-4 pt-3 border-t-2 border-zinc-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-600">',
+                  '<span>' + escapeHtml(app.packageId || 'Static PWA') + '</span>',
+                  '<span>' + escapeHtml(sizeLabel ? sizeLabel + ' • ' + formatDate(rel.publishedAt) : (app.hasAndroidRelease ? 'Auto APK CI' : 'Zero-Install')) + '</span>',
+                '</div>',
+              '</div>',
+
+              '<div class="mt-5 flex flex-wrap items-center gap-2">',
+                apkAction,
+                '<a href="' + escapeHtml(app.url || '#') + '" target="_blank" rel="noopener" class="brutal-btn bg-electric-blue text-white border-2 border-black px-3 py-2 text-xs font-bold shadow-hard-xs">LAUNCH ↗</a>',
+                '<button type="button" data-notes-app="' + escapeHtml(app.id) + '" class="brutal-btn bg-concrete text-off-black border-2 border-black px-2.5 py-2 text-xs font-bold shadow-hard-xs" title="Release Notes">NOTES</button>',
+              '</div>',
+            '</article>'
+          ].join('');
+        }).join('');
+      }
+
+      function renderTable(apps) {
+        el.tableBody.innerHTML = apps.map(app => {
+          const rel = state.releases[app.id] || {};
+          const isFocused = state.focusAppId === app.id;
+          const sizeLabel = formatSizeMB(rel.sizeBytes) || (app.hasAndroidRelease ? 'Pending' : '—');
+          const versionLabel = rel.tag || (app.hasAndroidRelease ? 'CI' : 'Web PWA');
+
+          return [
+            '<tr data-app-id="' + escapeHtml(app.id) + '" class="hover:bg-zinc-50 ' + (isFocused ? 'is-highlighted' : '') + '">',
+              '<td class="p-3">',
+                '<div class="flex items-center gap-3">',
+                  '<img src="' + escapeHtml(app.iconUrl || '') + '" data-fallback-name="' + escapeHtml(app.name) + '" data-fallback-accent="' + escapeHtml(app.accent || '#ccff00') + '" onerror="window.__dfwsIconErr(this,this.dataset.fallbackName,this.dataset.fallbackAccent)" alt="" class="w-8 h-8 border border-black bg-off-black p-1 shrink-0" />',
+                  '<div>',
+                    '<div class="font-bold flex items-center gap-1.5">' + escapeHtml(app.name) + (app.flagship ? ' <span class="badge-chip bg-neon-pink text-white text-[9px]">FLAGSHIP</span>' : '') + '</div>',
+                    '<div class="text-[11px] text-zinc-500">' + escapeHtml(app.packageId || app.url) + '</div>',
+                  '</div>',
+                '</div>',
+              '</td>',
+              '<td class="p-3 uppercase font-bold text-xs">' + escapeHtml(app.category || 'app') + '</td>',
+              '<td class="p-3"><span class="badge-chip ' + (rel.status === 'live' ? 'bg-terminal-green' : 'bg-concrete') + '">' + escapeHtml(versionLabel) + '</span></td>',
+              '<td class="p-3 font-mono text-xs">' + escapeHtml(sizeLabel) + '</td>',
+              '<td class="p-3 font-mono text-xs">' + escapeHtml(app.hasAndroidRelease ? formatDate(rel.publishedAt) : 'Always Latest') + '</td>',
+              '<td class="p-3 text-right whitespace-nowrap space-x-1.5">',
+                app.hasAndroidRelease
+                  ? '<a href="' + escapeHtml(rel.apkUrl || ('https://github.com/' + app.repo + '/releases/latest')) + '" target="_blank" rel="noopener" class="inline-block bg-acid-yellow border-2 border-black px-2.5 py-1 text-xs font-bold hover:bg-neon-pink hover:text-white">APK ⬇</a>'
+                  : '<span class="inline-block bg-zinc-100 border border-zinc-400 px-2 py-1 text-[11px] text-zinc-500">WEB</span>',
+                '<a href="' + escapeHtml(app.url || '#') + '" target="_blank" rel="noopener" class="inline-block bg-electric-blue text-white border-2 border-black px-2.5 py-1 text-xs font-bold">OPEN ↗</a>',
+                '<button type="button" data-notes-app="' + escapeHtml(app.id) + '" class="inline-block bg-concrete border-2 border-black px-2 py-1 text-xs font-bold">INFO</button>',
+              '</td>',
+            '</tr>'
+          ].join('');
+        }).join('');
+      }
+
+      function render() {
+        const apps = getFilteredApps();
+        if (state.focusAppId) {
+          const target = state.apps.find(a => a.id === state.focusAppId);
+          if (target) {
+            el.focusBanner.classList.remove('hidden');
+            el.focusAppName.textContent = target.name;
+          } else {
+            el.focusBanner.classList.add('hidden');
+          }
+        } else {
+          el.focusBanner.classList.add('hidden');
+        }
+
+        const hasResults = apps.length > 0;
+        el.empty.classList.toggle('hidden', hasResults);
+
+        if (state.view === 'grid') {
+          el.grid.classList.toggle('hidden', !hasResults);
+          el.tableWrap.classList.add('hidden');
+          if (hasResults) renderGrid(apps);
+        } else {
+          el.grid.classList.add('hidden');
+          el.tableWrap.classList.toggle('hidden', !hasResults);
+          if (hasResults) renderTable(apps);
+        }
+      }
+
+      function setView(mode) {
+        state.view = mode === 'table' ? 'table' : 'grid';
+        const isGrid = state.view === 'grid';
+        el.viewGridBtn.setAttribute('aria-pressed', String(isGrid));
+        el.viewTableBtn.setAttribute('aria-pressed', String(!isGrid));
+        el.viewGridBtn.className = 'px-3 py-2 text-xs font-bold border-r-2 border-black ' + (isGrid ? 'bg-acid-yellow text-off-black' : 'bg-concrete text-off-black hover:bg-zinc-200');
+        el.viewTableBtn.className = 'px-3 py-2 text-xs font-bold ' + (!isGrid ? 'bg-acid-yellow text-off-black' : 'bg-concrete text-off-black hover:bg-zinc-200');
+        render();
+      }
+
+      function bindEvents() {
+        document.querySelectorAll('.filter-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.filter = btn.getAttribute('data-filter') || 'all';
+            document.querySelectorAll('.filter-pill').forEach(p => {
+              const active = p === btn;
+              p.className = 'filter-pill brutal-btn badge-chip py-2 px-3 ' + (active ? 'bg-off-black text-acid-yellow' : 'bg-concrete text-off-black');
+            });
+            render();
+          });
+        });
+
+        el.search.addEventListener('input', () => {
+          state.search = el.search.value;
+          render();
+        });
+
+        el.viewGridBtn.addEventListener('click', () => setView('grid'));
+        el.viewTableBtn.addEventListener('click', () => setView('table'));
+        el.refreshBtn.addEventListener('click', () => hydrateReleases(true));
+
+        el.toggleGuideBtn.addEventListener('click', () => el.apkGuide.classList.toggle('hidden'));
+        el.closeGuideBtn.addEventListener('click', () => el.apkGuide.classList.add('hidden'));
+
+        el.clearFocusBtn.addEventListener('click', () => {
+          state.focusAppId = '';
+          const url = new URL(window.location.href);
+          url.searchParams.delete('app');
+          window.history.replaceState({}, '', url.toString());
+          render();
+        });
+
+        el.resetFiltersBtn.addEventListener('click', () => {
+          state.filter = 'all';
+          state.search = '';
+          el.search.value = '';
+          document.querySelectorAll('.filter-pill').forEach(p => {
+            const active = p.getAttribute('data-filter') === 'all';
+            p.className = 'filter-pill brutal-btn badge-chip py-2 px-3 ' + (active ? 'bg-off-black text-acid-yellow' : 'bg-concrete text-off-black');
+          });
+          render();
+        });
+
+        document.querySelectorAll('.sort-header').forEach(th => {
+          const triggerSort = () => {
+            const key = th.getAttribute('data-sort');
+            if (state.sortKey === key) {
+              state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+            } else {
+              state.sortKey = key;
+              state.sortDir = 'asc';
+            }
+            render();
+          };
+          th.addEventListener('click', triggerSort);
+          th.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              triggerSort();
+            }
+          });
+        });
+
+        document.addEventListener('click', e => {
+          const notesBtn = e.target.closest('[data-notes-app]');
+          if (notesBtn) {
+            openReleaseModal(notesBtn.getAttribute('data-notes-app'));
+          }
+        });
+
+        el.modalCloseBtn.addEventListener('click', () => el.modal.close());
+        el.modal.addEventListener('click', e => {
+          if (e.target === el.modal) el.modal.close();
+        });
+      }
+
+      async function init() {
+        detectOS();
+        bindEvents();
+        state.apps = await loadRegistry();
+        updateStats();
+        render();
+
+        if (state.focusAppId) {
+          const card = document.querySelector('[data-app-id="' + CSS.escape(state.focusAppId) + '"]');
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        await hydrateReleases(false);
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
